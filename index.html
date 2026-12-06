@@ -137,6 +137,8 @@ body.editing #editLeiste{display:block}
 #hilfe{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--leit);color:var(--creme);border:none;font-size:22px;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(40,25,20,.3);z-index:50}
 .blase{display:none;position:fixed;left:14px;right:14px;bottom:76px;background:var(--karte);border:1px solid var(--rahmen);border-radius:14px;padding:14px 16px;font-size:15px;box-shadow:0 4px 14px rgba(40,25,20,.25);z-index:60}
 .blase.offen{display:block}
+.install-platz .mbi-knopf,.install-platz .mbi-knopf:hover{background:rgba(247,243,232,.12);border:1px solid rgba(247,243,232,.35);color:var(--creme);font-size:12px;padding:3px 9px;border-radius:18px;box-shadow:none;gap:5px}
+.install-platz .mbi-knopf svg{width:13px;height:13px}
 .blase .zu{float:right;border:none;background:none;font-size:20px;cursor:pointer;color:var(--grau)}
 .banz{font-size:12.5px;color:var(--gold)}
 h2.bkopf{font-size:24px;font-weight:normal;margin:14px 0 2px}
@@ -308,6 +310,7 @@ ol.schritte li::before{background:none;color:#000;border:1px solid #666;left:9px
 <footer><div class="fin">
   <div class="entdecken">
     <a class="echip" href="https://mibaso.de">⌂ Alle Mibaso-Apps</a>
+    <span class="install-platz" data-mibaso-install></span>
   </div>
   <div class="klein">
     <a href="ueber-mich/">Über mich</a> · <a href="impressum/">Impressum &amp; Datenschutz</a><br>
@@ -317,10 +320,6 @@ ol.schritte li::before{background:none;color:#000;border:1px solid #666;left:9px
 
 <button id="hilfe" title="Hilfe / Tour">?</button>
 
-<div class="blase" id="installBlase">
-  <button class="zu" id="blaseZu">×</button>
-  <b>Als App installieren:</b> <span id="installText"></span>
-</div>
 
 <div id="kochmodus" role="dialog" aria-label="Kochmodus">
   <div class="km-kopf"><div class="km-zeile"><span class="km-titel" id="kmTitel"></span><button type="button" class="km-zu" id="kmZu">✕ Schließen</button></div><div class="km-laufend" id="kmLaufend"></div></div>
@@ -332,7 +331,7 @@ ol.schritte li::before{background:none;color:#000;border:1px solid #666;left:9px
   <div class="tourpunkt"><b>1 · Bereich wählen:</b> Die Startseite zeigt drei Kacheln: Old School, Ninja Combi &amp; Speedi und Ninja Artisan. Tippe deinen Bereich an – dort sind die Rezepte nach Kategorien geordnet, die sich wie in einem Register auf- und zuklappen lassen.</div>
   <div class="tourpunkt"><b>2 · Suchen:</b> Auf der Startseite durchsucht das Suchfeld alle Rezepte, im Bereich nur den jeweiligen Bereich. Tipps, Hintergründe und Leitfäden findest du im Bereich unter den Rezepten („Wissen &amp; Tipps“).</div>
   <div class="tourpunkt"><b>3 · Nachkochen:</b> Im Rezept findest du Zutaten, Schritt-für-Schritt-Anleitung und oft einen Tipp. Der Knopf „👨‍🍳 Kochmodus“ zeigt alles in großer Schrift, rechnet die Portionen um, hält den Bildschirm an und hat Timer mit Signalton.</div>
-  <div class="tourpunkt"><b>4 · Installieren:</b> Die Seite lässt sich als App auf den Startbildschirm legen – dann funktioniert sie wie eine richtige App.</div>
+  <div class="tourpunkt"><b>4 · Installieren:</b> Unten auf der Startseite führt der Knopf „Als App installieren“ Schritt für Schritt durch – dann funktioniert die Seite wie eine richtige App.</div>
   <div class="tourpunkt"><b>5 · Hilfe:</b> Der „?"-Knopf unten rechts öffnet diese Tour jederzeit wieder.</div>
   <div class="obtns"><button class="ebtn" id="tourZu">Los geht's!</button></div>
 </div></div>
@@ -734,23 +733,6 @@ document.getElementById("tourZu").addEventListener("click",()=>{
 document.getElementById("tourOverlay").addEventListener("click",ev=>{if(ev.target.id==="tourOverlay")document.getElementById("tourOverlay").classList.remove("offen")});
 document.getElementById("editOverlay").addEventListener("click",ev=>{if(ev.target.id==="editOverlay")document.getElementById("editOverlay").classList.remove("offen")});
 
-(function(){
-  if(localStorage.getItem("kochen-install-zu"))return;
-  const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
-  if(standalone)return;
-  const ua=navigator.userAgent;
-  const istIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
-  const istAndroid=/Android/.test(ua);
-  if(!istIOS&&!istAndroid)return;
-  document.getElementById("installText").textContent= istIOS
-    ? "Oben rechts auf das Teilen-Symbol → „In Chrome (alternativ Safari) öffnen“. Dort noch einmal das Teilen-Symbol (evtl. vorher „Mehr anzeigen“) → „Zum Home-Bildschirm“ → „Hinzufügen“."
-    : "Oben rechts auf die drei Punkte tippen, dann „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.";
-  setTimeout(()=>document.getElementById("installBlase").classList.add("offen"),1500);
-})();
-document.getElementById("blaseZu").addEventListener("click",()=>{
-  document.getElementById("installBlase").classList.remove("offen");
-  localStorage.setItem("kochen-install-zu","1");
-});
 
 
 /* ---------- Bereichs-Seiten ---------- */
@@ -1152,5 +1134,6 @@ baueZaehler();
 ansichtWiederherstellen();
 </script>
 <script src="assets/app.js"></script>
+<script src="https://mibaso.de/installieren.js" defer data-app="Kochen Mibaso" data-farbe="#6E2A3A"></script>
 </body>
 </html>
